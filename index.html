@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root {
+    --berry:#c2185b; --berry-dark:#8e0e3f; --leaf:#4a7c3f;
+    --cream:#fff8f3; --gold:#d99a2b; --ink:#2b2b2b; --gray:#6b6b6b; --line:#e7d9cf;
+  }
+  body {
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+    color:var(--ink); line-height:1.7; font-size:23px;
+  }
+  .slide {
+    width:1920px; height:1080px; padding:72px 96px 64px;
+    page-break-after:always; position:relative; overflow:hidden;
+    background:#fff; display:flex; flex-direction:column;
+  }
+  .slide:last-child { page-break-after:auto; }
+
+  /* header */
+  .kicker {
+    display:inline-block; font-size:19px; letter-spacing:.15em; font-weight:700;
+    color:var(--berry); border:2px solid var(--berry); border-radius:30px;
+    padding:6px 22px; margin-bottom:20px; align-self:flex-start;
+  }
+  h2.sec { font-size:46px; font-weight:800; border-left:11px solid var(--berry);
+    padding-left:22px; line-height:1.25; }
+  .sec-sub { color:var(--gray); font-size:24px; margin:14px 0 0 33px; }
+  .body { flex:1; margin-top:38px; display:flex; flex-direction:column; min-height:0; }
+
+  h3 { font-size:30px; font-weight:700; color:var(--berry-dark); margin-bottom:14px; }
+  h4 { font-size:26px; font-weight:700; color:var(--ink); margin-bottom:10px; }
+  .lead { font-size:25px; color:#444; }
+  .mini { font-size:21px; color:var(--gray); line-height:1.65; }
+
+  /* footer */
+  .foot { position:absolute; bottom:34px; left:96px; right:96px;
+    display:flex; justify-content:space-between; font-size:18px; color:#b09a8c;
+    border-top:1px solid var(--line); padding-top:12px; }
+
+  /* layout helpers */
+  .cols { display:flex; gap:46px; flex:1; min-height:0; }
+  .col { flex:1; display:flex; flex-direction:column; }
+  .grid { display:grid; gap:28px; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g2 { grid-template-columns:1fr 1fr; }
+
+  .card { background:var(--cream); border:1px solid var(--line); border-radius:18px; padding:30px 34px; }
+  .card .num { font-size:22px; font-weight:800; color:#fff; background:var(--berry);
+    border-radius:50%; width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  .card p { font-size:22px; color:#555; }
+
+  table { width:100%; border-collapse:collapse; font-size:22px; }
+  th { background:var(--berry); color:#fff; text-align:left; padding:16px 20px; font-weight:700; font-size:22px; }
+  td { border-bottom:1px solid var(--line); padding:15px 20px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fdf6f1; }
+  .tag { display:inline-block; font-size:18px; font-weight:700; color:#fff; background:var(--leaf); border-radius:7px; padding:4px 12px; white-space:nowrap; }
+  .tag.gold{ background:var(--gold);} .tag.berry{ background:var(--berry);}
+
+  ul.clean{ list-style:none;}
+  ul.clean li{ padding-left:30px; position:relative; margin-bottom:14px; font-size:23px; }
+  ul.clean li::before{ content:"●"; color:var(--berry); position:absolute; left:0; font-size:15px; top:6px;}
+
+  .conc { background:linear-gradient(135deg,#fff8f3,#fdeee6); border:3px solid var(--berry);
+    border-radius:20px; padding:34px 40px; }
+  .conc .label{ font-size:20px; font-weight:800; color:var(--berry); letter-spacing:.1em; }
+  .conc .big{ font-size:33px; font-weight:800; margin-top:10px; line-height:1.45; }
+
+  .quote{ background:#fff; border-left:7px solid var(--gold); padding:20px 26px; font-size:22px; color:#555;
+    border-radius:0 10px 10px 0; }
+
+  /* horizontal flow */
+  .hflow{ display:flex; align-items:stretch; gap:0; }
+  .hflow .step{ flex:1; background:#fff; border:3px solid var(--berry); border-radius:14px;
+    padding:22px 20px; font-size:22px; display:flex; flex-direction:column; justify-content:center; text-align:center;}
+  .hflow .step b{ color:var(--berry-dark); display:block; margin-bottom:6px; font-size:23px;}
+  .hflow .ar{ display:flex; align-items:center; color:var(--berry); font-size:40px; padding:0 14px; font-weight:700;}
+  .hflow .goal{ border-color:var(--gold); background:#fffbf3;}
+
+  .pill{ display:inline-block; background:#fff; border:2px solid var(--line); border-radius:30px; padding:12px 26px; font-size:22px; margin:0 12px 12px 0;}
+
+  /* cover */
+  .cover{ background:linear-gradient(120deg,#8e0e3f 0%,#c2185b 55%,#d99a2b 135%); color:#fff;
+    width:1920px; height:1080px; padding:130px 150px; display:flex; flex-direction:column;
+    justify-content:center; page-break-after:always; position:relative; overflow:hidden; }
+  .cover::after{ content:""; position:absolute; right:-300px; bottom:-380px; width:980px; height:980px;
+    border-radius:50%; background:rgba(255,255,255,.08); }
+  .cover::before{ content:""; position:absolute; right:240px; top:-260px; width:520px; height:520px;
+    border-radius:50%; background:rgba(255,255,255,.06); }
+  .cover .company{ font-size:38px; font-weight:600; opacity:.95; position:relative; z-index:2; letter-spacing:.04em;}
+  .cover h1{ font-size:96px; font-weight:800; line-height:1.25; margin-top:30px; position:relative; z-index:2;}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="company">株式会社Japan Fruits 御中</div>
+  <h1>YouTubeのご提案</h1>
+</div>
+
+<!-- 01 ゴール -->
+<div class="slide">
+  <span class="kicker">01 ｜ ご提案のゴール</span>
+  <div class="body" style="justify-content:flex-start;">
+    <div class="conc">
+      <div class="label">結論</div>
+      <div class="big">YouTubeは、別媒体で認知を獲得したユーザーに対して、<br>「購入の温度感」を上げるための媒体。</div>
+    </div>
+    <table style="margin-top:56px;">
+      <tr><th style="width:26%">項目</th><th>今回のご提案</th></tr>
+      <tr><td>最終ゴール</td><td><b>一般のお客さまのフルーツ購入（通販EC）</b></td></tr>
+      <tr><td>YouTubeの役割</td><td><b>認知 →「このフルーツ食べたい」→ EC購入</b></td></tr>
+      <tr><td>狙うお客さま</td><td>フルーツ好きの一般のお客さま・ギフト購入層</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>01</span></div>
+</div>
+
+<!-- 02 勝ち筋 -->
+<div class="slide">
+  <span class="kicker">02 ｜ YouTubeの勝ち筋</span>
+  <h2 class="sec">他のチャンネルにはない、3つの優位性</h2>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card"><span class="num">1</span><h4>演者の専門性</h4>
+        <p>フルーツ大使・元輸出商社・300農園のネットワーク。この肩書きと経験を持つYouTuberは、他にいません。語れる中身が、そのまま差別化になります。</p></div>
+      <div class="card"><span class="num">2</span><h4>「信頼」で売れる商材</h4>
+        <p>高級フルーツは単価が高い分、「この人が選んだなら間違いない」という信頼が、買うかどうかの決め手になります。専門性がそのまま購入の後押しに。</p></div>
+      <div class="card"><span class="num">3</span><h4>既存のチャンネル登録者</h4>
+        <p>YouTubeにすでに6.6万人、Instagramに16,000人。「買ってくれる人」がいる状態から始められます。深い情報を届けて、その人たちの購入を後押しします。</p></div>
+    </div>
+    <div class="conc" style="margin-top:42px;">
+      <div class="label">つまり</div>
+      <div class="big">「専門性 × 信頼で売れる商材 × 既存の登録者」。この3つが揃っている発信者は、他にいません。</div>
+    </div>
+    <p class="lead" style="margin-top:32px;">高級フルーツが売れるかどうかは、最後は「誰が選んだか」で決まります。300農園を実際に見てきた人が「これが本当に美味しい」と言う ―― その一言が出せることが、このチャンネル最大の資産です。</p>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>02</span></div>
+</div>
+
+<!-- 03 コンセプト -->
+<div class="slide">
+  <span class="kicker">03 ｜ チャンネルコンセプト</span>
+  <h2 class="sec">どんなチャンネルにするか</h2>
+  <div class="body">
+    <div class="cols" style="align-items:flex-start;">
+      <div class="col" style="flex:1; justify-content:flex-start;">
+        <div class="conc" style="text-align:center; padding:48px 40px;">
+          <div class="label">コンセプト</div>
+          <div class="big" style="font-size:36px; margin-top:16px;">日本一フルーツに詳しい人が、<br>本当に美味しい一粒を届けるチャンネル</div>
+          <p style="margin-top:22px; color:#666; font-size:24px;">300農園を知るフルーツの案内人が、<br>スーパーでは買えない感動フルーツの世界をご紹介します。</p>
+        </div>
+      </div>
+      <div class="col" style="flex:1.1;">
+        <h3>演者の見せ方・ポジショニング</h3>
+        <p class="mini" style="margin-bottom:18px;">目指すのは「日本一フルーツに詳しい、あなた専属のフルーツコンシェルジュ」。視聴者に寄り添う温度感で、本当に良いものだけを正直に伝えていきます。</p>
+        <table>
+          <tr><th style="width:26%">要素</th><th>方針</th></tr>
+          <tr><td>肩書き</td><td>「フルーツ大使」「300農園を巡るフルーツプロデューサー」</td></tr>
+          <tr><td>信頼の作り方</td><td>毎回「実際に農園で見てきた話」を入れる</td></tr>
+          <tr><td>表情</td><td>幸せそうに食べる表情を必ず撮る（サムネ最重要素材）</td></tr>
+          <tr><td>服装</td><td>農園は清潔感カジュアル／スタジオは白系でフルーツが映える</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>03</span></div>
+</div>
+
+<!-- 04 ターゲット -->
+<div class="slide">
+  <span class="kicker">04 ｜ 狙うお客さま</span>
+  <h2 class="sec">ターゲット3タイプ</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:16%">タイプ</th><th style="width:28%">どんな人</th><th style="width:28%">見る理由</th><th style="width:28%">買うきっかけ</th></tr>
+      <tr><td><b>① フルーツ好き主婦層</b></td><td>30〜50代女性。家族のために良いものを選びたい</td><td>「美味しいフルーツの見分け方・旬を知りたい」</td><td>「この品種、家族に食べさせたい」</td></tr>
+      <tr><td><b>② ギフト購入層</b></td><td>30〜60代男女。母の日・お中元・お歳暮</td><td>「喜ばれるギフトを探している」「失敗したくない」</td><td>「プロが選んだギフトなら間違いない」</td></tr>
+      <tr><td><b>③ 美容・健康意識層</b></td><td>25〜40代女性。フルーツの栄養・美容効果に興味</td><td>「フルーツで綺麗になりたい」「体に良い食べ方を知りたい」</td><td>「この食べ方で効果が上がるなら買いたい」</td></tr>
+    </table>
+    <h3 style="margin-top:40px;">買うまでの気持ちの流れ（一例）</h3>
+    <div class="grid g3" style="margin-top:4px;">
+      <div class="card"><h4>① 主婦層</h4><p>動画で品種の違いを知る →「この品種、食べたことない！」→ 概要欄からEC → 購入</p></div>
+      <div class="card"><h4>② ギフト層</h4><p>「母の日 フルーツ」で検索 → 動画でギフト選びを学ぶ →「これが良さそう」→ 購入</p></div>
+      <div class="card"><h4>③ 美容・健康層</h4><p>「フルーツ 美肌」で検索・リール流入 → 食べ方を学ぶ →「旬のうちに買いたい」→ 購入</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>04</span></div>
+</div>
+
+<!-- 05 導線 -->
+<div class="slide">
+  <span class="kicker">05 ｜ 購入までの道すじ</span>
+  <h2 class="sec">動画を見た人が、買うまでの流れ</h2>
+  <div class="body">
+    <div class="hflow">
+      <div class="step"><b>認知</b>TikTok・リール・Shorts<br><span class="mini">短い動画で見つけてもらう</span></div>
+      <div class="ar">▶</div>
+      <div class="step"><b>信頼づくり</b>YouTube本編（8〜15分）<br><span class="mini">じっくり魅力を伝える</span></div>
+      <div class="ar">▶</div>
+      <div class="step"><b>つなぎ</b>LINE登録・IGフォロー<br><span class="mini">旬の情報・クーポンを届ける</span></div>
+      <div class="ar">▶</div>
+      <div class="step goal"><b>ゴール</b>ECで購入 → リピート<br><span class="mini">LINEの旬通知で再購入</span></div>
+    </div>
+    <h3 style="margin-top:46px;">CTA</h3>
+    <ul class="clean">
+      <li><b>動画内の案内（毎回）：</b>「今日紹介した○○は、概要欄からお取り寄せできます。旬は○月〜○月、今がピークです」</li>
+      <li><b>概要欄テンプレート（全動画共通）：</b>商品ページ・ギフトページ・LINE（登録で初回10%OFF）・Instagramへのリンクを固定</li>
+      <li><b>「旬＝今しか買えない」を毎回伝える：</b>フルーツ販売で最も強い購入のきっかけ。限定感が背中を押します</li>
+    </ul>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>05</span></div>
+</div>
+
+<!-- 06 5パターン -->
+<div class="slide">
+  <span class="kicker">06 ｜ コンテンツ設計</span>
+  <h2 class="sec">5パターンのコンテンツ</h2>
+  <div class="body">
+    <table>
+      <tr><th style="width:6%">#</th><th style="width:30%">シリーズ</th><th style="width:64%">役割</th></tr>
+      <tr><td><b>①</b></td><td><b>品種図鑑・食べ比べ</b></td><td>「このフルーツ食べたい！」を直接生む、購入に一番近いシリーズ</td></tr>
+      <tr><td><b>②</b></td><td><b>プロの目利き・ハウツー</b></td><td>「○○ 見分け方」などの検索から、継続的に新しい人を集める</td></tr>
+      <tr><td><b>③</b></td><td><b>農園ストーリー</b></td><td>背景の物語で「この農園のを食べたい」という指名買いと、価格の納得感を生む</td></tr>
+      <tr><td><b>④</b></td><td><b>ギフト特集</b></td><td>母の日・お中元などのギフト需要を、そのまま売上に取り込む</td></tr>
+      <tr><td><b>⑤</b></td><td><b>フルーツ×美容・健康</b></td><td>美容・健康の切り口で、フルーツに元々興味がなかった層を新しく集める</td></tr>
+    </table>
+    <div class="conc" style="margin-top:38px;">
+      <div class="label">設計の考え方</div>
+      <div class="big" style="font-size:28px;">①で売り、②と⑤で人を集め、③で価格に納得してもらい、④で季節需要を取る。5つが役割分担して、無理なく購入までつなげます。</div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>06</span></div>
+</div>
+
+<!-- 07 シリーズ詳細1 -->
+<div class="slide">
+  <span class="kicker">07 ｜ シリーズ詳細 ①②</span>
+  <h2 class="sec">購入直結と、検索からの集客</h2>
+  <div class="body">
+    <div class="cols">
+      <div class="col card" style="background:#fff; border:2px solid var(--line);">
+        <h3>シリーズ① 品種図鑑・食べ比べ <span class="tag berry" style="vertical-align:middle;">購入直結・主役</span></h3>
+        <p class="mini" style="margin-bottom:16px;">食べたことのない品種を知ると好奇心が動き、そのまま概要欄からECへ。食べ比べ・ランキングは再生が安定し、自社ECの商品を自然におすすめできます。</p>
+        <ul class="clean">
+          <li>プロが選ぶ本当に美味しいイチゴ品種TOP10｜全部食べて正直ランキング</li>
+          <li>1粒1,000円のイチゴ vs スーパー298円｜目隠しで食べたら衝撃の結果に</li>
+          <li>シャインマスカット、高いのと安いの何が違う？｜産地で確かめてきた</li>
+        </ul>
+      </div>
+      <div class="col card" style="background:#fff; border:2px solid var(--line);">
+        <h3>シリーズ② プロの目利き・ハウツー <span class="tag" style="vertical-align:middle;">検索からの集客</span></h3>
+        <p class="mini" style="margin-bottom:16px;">「イチゴ 見分け方」「桃 剥き方」などの検索で上位に出ると、YouTubeの外からも継続的に人が来ます。信頼を得た直後の案内が最も自然に響きます。</p>
+        <ul class="clean">
+          <li>スーパーで甘いイチゴを見分ける方法｜プロが教える5秒チェック</li>
+          <li>フルーツの保存方法、9割の人が間違ってる｜冷蔵庫NGリスト</li>
+          <li>いちごは洗う？洗わない？｜農家に聞いた正解</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>07</span></div>
+</div>
+
+<!-- 08 シリーズ詳細2 -->
+<div class="slide">
+  <span class="kicker">08 ｜ シリーズ詳細 ③④⑤</span>
+  <h2 class="sec">物語・ギフト・新しい層の開拓</h2>
+  <div class="body">
+    <div class="grid g3" style="flex:1;">
+      <div class="card" style="background:#fff; border:2px solid var(--line);">
+        <h4 style="color:var(--berry-dark)">③ 農園ストーリー <span class="tag" style="font-size:16px;">信頼・価格納得感</span></h4>
+        <p class="mini" style="margin:12px 0;">買う最大の決め手は「物語」。「○○農園の△△さんが、このこだわりで作った」と知って食べると、味の感じ方が変わり、価格にも納得が生まれます。</p>
+        <ul class="clean">
+          <li>年間100万粒を育てる農家の1日｜密着</li>
+          <li>なぜこの桃は予約だけで完売するのか</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#fff; border:2px solid var(--line);">
+        <h4 style="color:var(--berry-dark)">④ ギフト特集 <span class="tag gold" style="font-size:16px;">季節需要</span></h4>
+        <p class="mini" style="margin:12px 0;">「母の日 ギフト」などの季節検索は需要が大きく、時期になると一気に人が来ます。ギフト購入者は「プロのおすすめ」をそのまま買いやすいです。</p>
+        <ul class="clean">
+          <li>母の日に確実に喜ばれるギフトBEST5</li>
+          <li>3,000／5,000／10,000円 予算別比較</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#fff; border:2px solid var(--line);">
+        <h4 style="color:var(--berry-dark)">⑤ 美容・健康 <span class="tag gold" style="font-size:16px;">新規開拓</span></h4>
+        <p class="mini" style="margin:12px 0;">美容・健康はYouTubeで検索が非常に多いテーマ。フルーツと掛け合わせれば、元々興味がなかった人にも届きます。演者の家庭科・理科の専門性が活きます。</p>
+        <ul class="clean">
+          <li>肌がきれいな人が食べてるフルーツTOP5</li>
+          <li>朝フルーツと夜フルーツ、どっちが正解？</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>08</span></div>
+</div>
+
+<!-- 09 進め方 -->
+<div class="slide">
+  <span class="kicker">09 ｜ 進め方</span>
+  <h2 class="sec">想定される3つのフェーズ</h2>
+  <div class="body">
+    <div class="grid g3" style="flex:1;">
+      <div class="card" style="background:#fff; border-top:8px solid var(--berry);">
+        <h4 style="color:var(--berry)">フェーズ1 ｜ 基盤構築</h4>
+        <ul class="clean" style="margin-top:10px;">
+          <li>LINE公式の整備（特典：初回10%OFF＋旬カレンダーPDF）</li>
+          <li>チャンネルページ刷新（コンセプトに統一）</li>
+          <li>EC側の動線整備・計測タグ（UTM）設定</li>
+          <li>最初の動画を撮影・投稿</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#fff; border-top:8px solid var(--gold);">
+        <h4 style="color:var(--berry-dark)">フェーズ2 ｜ 検証・改善</h4>
+        <ul class="clean" style="margin-top:10px;">
+          <li>どこから来た人が見ているか分析</li>
+          <li>クリック率の低い3本のサムネを差し替え</li>
+          <li>本編を30秒に切り出してShorts/リール/TikTokへ</li>
+          <li>どの動画から購入が出たかを確認</li>
+        </ul>
+      </div>
+      <div class="card" style="background:#fff; border-top:8px solid var(--leaf);">
+        <h4 style="color:var(--leaf)">フェーズ3 ｜ 拡大</h4>
+        <ul class="clean" style="margin-top:10px;">
+          <li>季節イベント企画の投入</li>
+          <li>農園コラボ動画で相互に送客</li>
+          <li>購入者レビュー動画（IG投稿の転用も可）</li>
+          <li>LINE配信を最適化し、リピートを強化</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>09</span></div>
+</div>
+
+<!-- 10 目標 -->
+<div class="slide">
+  <span class="kicker">10 ｜ 目標と効果測定</span>
+  <h2 class="sec">3ヶ月の目標と、売上の測り方</h2>
+  <div class="body">
+    <div class="cols">
+      <div class="col" style="flex:1.1;">
+        <h3>開始3ヶ月時点の目標</h3>
+        <table>
+          <tr><th style="width:50%">指標</th><th>目標</th></tr>
+          <tr><td>動画投稿本数</td><td>週1本</td></tr>
+          <tr><td>チャンネル登録者</td><td>＋500人</td></tr>
+          <tr><td>LINE登録数</td><td>20件</td></tr>
+          <tr><td>YouTube経由のEC購入</td><td>月10件</td></tr>
+        </table>
+      </div>
+      <div class="col" style="flex:1;">
+        <h3>売上の測り方 ―― 初日から設定</h3>
+        <ul class="clean">
+          <li><b>YouTube経由のEC売上：</b>概要欄リンクに計測タグ（UTM）を付け、どこから来た購入かを特定</li>
+          <li><b>LINE経由のEC売上：</b>LINE内リンクにも別の計測タグを付与</li>
+          <li><b>どの動画が売れたか：</b>動画ごとにタグを変え、貢献した動画を見える化 → 次の企画配分に反映</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>10</span></div>
+</div>
+
+<!-- 11 まとめ -->
+<div class="slide" style="background:linear-gradient(160deg,#fff8f3 0%,#fff 60%);">
+  <span class="kicker">11 ｜ まとめ</span>
+  <h2 class="sec">ご提案の全体像</h2>
+  <div class="body">
+    <div class="grid g3" style="flex:1; grid-auto-rows:1fr;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:flex-start; padding-top:40px;">
+        <h4 style="color:var(--berry); font-size:31px; margin-bottom:20px;">コンセプト</h4>
+        <p style="font-size:26px; line-height:1.85;">日本一フルーツに詳しい人が、本当に美味しい一粒を届けるチャンネル</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:flex-start; padding-top:40px;">
+        <h4 style="color:var(--berry); font-size:31px; margin-bottom:20px;">5パターンのコンテンツ</h4>
+        <p style="font-size:25px; line-height:2.0;">① 品種図鑑（購入直結）<br>② ハウツー（検索集客）<br>③ 農園ストーリー（信頼）<br>④ ギフト（季節需要）<br>⑤ 美容・健康（新規開拓）</p>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:flex-start; padding-top:40px;">
+        <h4 style="color:var(--berry); font-size:31px; margin-bottom:20px;">購入までの道すじ</h4>
+        <p style="font-size:26px; line-height:1.95;">TikTok・リール<br>→ YouTube本編<br>→ EC購入<br><br>LINE登録 → 旬の通知<br>→ リピート購入</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YouTube Channel Proposal</span><span>11</span></div>
+</div>
+
+</body>
+</html>
