@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   @page { size: 1920px 1080px; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -392,5 +393,57 @@
   <div class="foot"><span>YouTube Channel Proposal</span><span>11</span></div>
 </div>
 
+
+<style>
+@media screen {
+  html,body{height:100%;margin:0;overflow:hidden;background:#16161a;}
+  #stage{position:fixed;top:50%;left:50%;width:1920px;height:1080px;
+    transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center;}
+  #stage .slide,#stage .cover{position:absolute;inset:0;margin:0;
+    opacity:0;visibility:hidden;transition:opacity .3s ease;
+    box-shadow:0 12px 48px rgba(0,0,0,.5);}
+  #stage .slide.active,#stage .cover.active{opacity:1;visibility:visible;}
+  #ui{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;
+    display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);
+    border-radius:30px;padding:7px 16px;color:#fff;
+    font-family:"Hiragino Kaku Gothic ProN",sans-serif;}
+  #ui button{background:none;border:none;color:#fff;font-size:24px;line-height:1;
+    cursor:pointer;padding:2px 12px;border-radius:10px;}
+  #ui button:hover{background:rgba(255,255,255,.18);}
+  #ui .count{font-size:14px;letter-spacing:.12em;min-width:56px;text-align:center;}
+}
+</style>
+<div id="ui"><button id="prev">‹</button><span class="count"><span id="cur">1</span> / <span id="total">1</span></span><button id="next">›</button></div>
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide,.cover'));
+  var stage = document.createElement('div'); stage.id='stage';
+  slides[0].parentNode.insertBefore(stage, slides[0]);
+  slides.forEach(function(s){ stage.appendChild(s); });
+  document.getElementById('total').textContent = slides.length;
+  var i=0;
+  function fit(){ stage.style.setProperty('--s', Math.min(window.innerWidth/1920, window.innerHeight/1080)); }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,k){ s.classList.toggle('active', k===i); });
+    document.getElementById('cur').textContent=i+1;
+  }
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','ArrowDown',' ','PageDown'].indexOf(e.key)>-1){e.preventDefault();show(i+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();show(i-1);}
+    if(e.key==='Home'){show(0);} if(e.key==='End'){show(slides.length-1);}
+  });
+  var x0=null;
+  document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(x0===null)return; var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>50){ show(dx<0?i+1:i-1); } x0=null;
+  },{passive:true});
+  window.addEventListener('resize',fit);
+  fit(); show(0);
+})();
+</script>
 </body>
 </html>
